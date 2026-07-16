@@ -1,5 +1,5 @@
 import Navbar from "@/components/Navbar";
-// import Hero from "@/components/Hero";
+import Hero from "@/components/Hero";
 // import FeatureStrip from "@/components/FeatureStrip";
 // import FeaturedProducts from "@/components/FeaturedProducts";
 // import Footer from "@/components/Footer";
@@ -12,10 +12,10 @@ export default function HomePage() {
   return (
     <>
       <Navbar />
-      {/* <Hero />
-      <FeatureStrip />
+      <Hero />
+      {/* <FeatureStrip />
       <FeaturedProducts products={products} />
-      <Footer /> */}
+      <Footer /> */} 
     </>
   );
 }
