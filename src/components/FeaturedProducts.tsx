@@ -10,7 +10,7 @@ export default function FeaturedProducts({
     const featured = products.slice(0, 8);
 
     return (
-        <section className="bg-base-100">
+        <section>
             <div className="max-w-7xl mx-auto px-6 py-20">
                 {/* Section Header */}
                 <div className="max-w-2xl mx-auto text-center mb-12">
