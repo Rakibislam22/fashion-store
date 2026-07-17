@@ -18,7 +18,7 @@ export default function ProductsPage() {
 
     // Simulate a short loading state (as required by task — "handle loading states")
     useEffect(() => {
-        const timer = setTimeout(() => setIsLoading(false), 500);
+        const timer = setTimeout(() => setIsLoading(false), 200);
         return () => clearTimeout(timer);
     }, []);
 

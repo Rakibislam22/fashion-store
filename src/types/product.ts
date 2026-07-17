@@ -11,10 +11,3 @@ export interface Product {
   inStock: boolean;
   description: string;
 }
-
-export interface CartItem {
-  product: Product;
-  quantity: number;
-  selectedSize: string;
-  selectedColor: string;
-}
