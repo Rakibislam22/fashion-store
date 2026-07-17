@@ -1,35 +1,26 @@
 @import "tailwindcss";
 
-@plugin "daisyui";
+@plugin "daisyui" {
+  themes: taaga --default, taaga-dark;
+}
 @plugin "daisyui/theme" {
-  name: "fashion-store";
+  name: "taaga";
   default: true; /* set as default */
   prefersdark: false; /* set as default dark mode (prefers-color-scheme:dark) */
   color-scheme: light; /* color of browser-provided UI */
 
-  /* base surface colors — warm off-white, not pure white */
   --color-base-100: #FAF9F6;
   --color-base-200: #F0EDE5;
   --color-base-300: #E0DACD;
   --color-base-content: #1A1A1A;
-
-  /* primary — terracotta accent (brand color) */
   --color-primary: #B5654A;
   --color-primary-content: #FAF9F6;
-
-  /* secondary — deep olive green */
   --color-secondary: #4A7856;
   --color-secondary-content: #FAF9F6;
-
-  /* accent — muted beige, used for subtle highlights/badges */
   --color-accent: #E8E3DA;
   --color-accent-content: #1A1A1A;
-
-  /* neutral — for footer/dark sections */
   --color-neutral: #1A1A1A;
   --color-neutral-content: #FAF9F6;
-
-  /* info / success / warning / error — used for stock badges, form states */
   --color-info: #4F7396;
   --color-info-content: #FAF9F6;
   --color-success: #4A7856;
@@ -39,19 +30,50 @@
   --color-error: #C4453A;
   --color-error-content: #FAF9F6;
 
-  /* border radius — sharp, minimal, editorial (not soft/rounded) */
   --radius-selector: 0.125rem;
   --radius-field: 0.125rem;
   --radius-box: 0.25rem;
-
-  /* base sizes */
   --size-selector: 0.25rem;
   --size-field: 0.25rem;
-
-  /* border size */
   --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
 
-  /* effects */
+@plugin "daisyui/theme" {
+  name: "taaga-dark";
+  default: false; /* set as default */
+  prefersdark: false; /* set as default dark mode (prefers-color-scheme:dark) */
+  color-scheme: dark; /* color of browser-provided UI */
+
+
+  --color-base-100: #17140F;
+  --color-base-200: #211D17;
+  --color-base-300: #2E2820;
+  --color-base-content: #F0EDE5;
+  --color-primary: #C97A5C;
+  --color-primary-content: #17140F;
+  --color-secondary: #5E9270;
+  --color-secondary-content: #17140F;
+  --color-accent: #2E2820;
+  --color-accent-content: #F0EDE5;
+  --color-neutral: #F0EDE5;
+  --color-neutral-content: #17140F;
+  --color-info: #6E93B4;
+  --color-info-content: #17140F;
+  --color-success: #5E9270;
+  --color-success-content: #17140F;
+  --color-warning: #D9B84A;
+  --color-warning-content: #17140F;
+  --color-error: #D9645A;
+  --color-error-content: #17140F;
+
+  --radius-selector: 0.125rem;
+  --radius-field: 0.125rem;
+  --radius-box: 0.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
   --depth: 1;
   --noise: 0;
 }

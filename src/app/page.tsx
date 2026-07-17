@@ -10,7 +10,7 @@ const products = productsData as Product[];
 
 export default function HomePage() {
   return (
-    <div className="bg-base-300" >
+    <div className="bg-base-100" >
       <Navbar />
       <Hero />
       <FeatureStrip />

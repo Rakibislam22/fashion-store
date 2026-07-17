@@ -2,6 +2,7 @@
 
 import { useCart } from "@/context/CartContext";
 import Link from "next/link";
+import ThemeToggle from "./ThemeToggle";
 
 // Simple sticky navbar — logo left, links center, icons right
 export default function Navbar() {
@@ -21,6 +22,7 @@ export default function Navbar() {
           <Link href="/cart" className="hover:text-primary transition-colors">Cart</Link>
         </nav>
 
+        <ThemeToggle />
         {/* Cart icon with badge */}
         <Link href="/cart" className="btn btn-ghost btn-circle">
           <div className="indicator">
