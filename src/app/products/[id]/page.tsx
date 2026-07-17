@@ -37,7 +37,7 @@ export default function ProductDetailsPage() {
 
           <button
             onClick={() => router.push("/products")}
-            className="btn btn-primary rounded-xl"
+            className="btn btn-primary rounded-3xl"
           >
             Back to Shop
           </button>
@@ -67,7 +67,7 @@ export default function ProductDetailsPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
           {/* Product Image */}
-          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-base-200">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-base-200">
             <Image
               src={product.image}
               alt={product.name}
@@ -115,7 +115,7 @@ export default function ProductDetailsPage() {
                   <button
                     key={color}
                     onClick={() => setSelectedColor(color)}
-                    className={`rounded-xl border px-5 py-2 transition-all duration-200 ${
+                    className={`rounded-3xl border px-5 py-2 transition-all duration-200 ${
                       selectedColor === color
                         ? "border-primary bg-primary text-primary-content"
                         : "border-base-300 hover:border-primary"
@@ -136,7 +136,7 @@ export default function ProductDetailsPage() {
                   <button
                     key={size}
                     onClick={() => setSelectedSize(size)}
-                    className={`h-12 w-12 rounded-xl border transition-all duration-200 ${
+                    className={`h-12 w-12  border transition-all duration-200 ${
                       selectedSize === size
                         ? "border-primary bg-primary text-primary-content"
                         : "border-base-300 hover:border-primary"
@@ -175,7 +175,7 @@ export default function ProductDetailsPage() {
               <button
                 onClick={handleAddToCart}
                 disabled={!product.inStock}
-                className="btn btn-primary flex-1 rounded-xl h-12 disabled:opacity-50"
+                className="btn btn-primary flex-1 rounded-3xl h-12 disabled:opacity-50"
               >
                 {!product.inStock
                   ? "Out of Stock"
