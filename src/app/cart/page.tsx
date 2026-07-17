@@ -5,9 +5,14 @@ import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useCart } from "@/context/CartContext";
+import Loading from "./loading";
 
 export default function CartPage() {
     const { state, removeItem, updateQuantity, totalPrice } = useCart();
+
+    if (state.isLoading) {
+        return <Loading />;
+    }
 
     return (
         <>

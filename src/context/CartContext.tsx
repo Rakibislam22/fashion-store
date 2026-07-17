@@ -6,6 +6,7 @@ import type { CartItem } from "@/types/cart";
 
 interface CartState {
   items: CartItem[];
+  isLoading: boolean; // now part of the single state object, not a separate useState
 }
 
 type CartAction =
@@ -13,7 +14,7 @@ type CartAction =
   | { type: "REMOVE_ITEM"; payload: { productId: number; size: string; color: string } }
   | { type: "UPDATE_QUANTITY"; payload: { productId: number; size: string; color: string; quantity: number } }
   | { type: "CLEAR_CART" }
-  | { type: "HYDRATE"; payload: CartItem[] }; // loads persisted cart after mount
+  | { type: "HYDRATE"; payload: CartItem[] }; // loads persisted cart after mount, also flips isLoading off
 
 const CartContext = createContext<{
   state: CartState;
@@ -23,9 +24,9 @@ const CartContext = createContext<{
   clearCart: () => void;
   totalItems: number;
   totalPrice: number;
+  isLoading: boolean;
 } | null>(null);
 
-// Helper — safely writes to localStorage only when running in the browser
 function persistCart(items: CartItem[]) {
   if (typeof window !== "undefined") {
     localStorage.setItem("cart", JSON.stringify(items));
@@ -34,8 +35,10 @@ function persistCart(items: CartItem[]) {
 
 function cartReducer(state: CartState, action: CartAction): CartState {
   switch (action.type) {
+    // Single action that both loads persisted items AND marks loading as done —
+    // this means the effect below only needs ONE dispatch call, not two setState calls
     case "HYDRATE":
-      return { items: action.payload };
+      return { items: action.payload, isLoading: false };
 
     case "ADD_ITEM": {
       const existingIndex = state.items.findIndex(
@@ -52,7 +55,7 @@ function cartReducer(state: CartState, action: CartAction): CartState {
         updatedItems = [...state.items, action.payload];
       }
       persistCart(updatedItems);
-      return { items: updatedItems };
+      return { ...state, items: updatedItems };
     }
 
     case "REMOVE_ITEM": {
@@ -65,7 +68,7 @@ function cartReducer(state: CartState, action: CartAction): CartState {
           )
       );
       persistCart(updatedItems);
-      return { items: updatedItems };
+      return { ...state, items: updatedItems };
     }
 
     case "UPDATE_QUANTITY": {
@@ -77,12 +80,12 @@ function cartReducer(state: CartState, action: CartAction): CartState {
           : i
       );
       persistCart(updatedItems);
-      return { items: updatedItems };
+      return { ...state, items: updatedItems };
     }
 
     case "CLEAR_CART":
       persistCart([]);
-      return { items: [] };
+      return { ...state, items: [] };
 
     default:
       return state;
@@ -90,19 +93,22 @@ function cartReducer(state: CartState, action: CartAction): CartState {
 }
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  // Always start empty on both server and first client render — avoids hydration mismatch
-  const [state, dispatch] = useReducer(cartReducer, { items: [] });
+  // isLoading starts true — stays true until the HYDRATE action fires after mount
+  const [state, dispatch] = useReducer(cartReducer, { items: [], isLoading: true });
 
-  // After mount (client-only), read any persisted cart from localStorage
   useEffect(() => {
     const saved = localStorage.getItem("cart");
+    let items: CartItem[] = [];
     if (saved) {
       try {
-        dispatch({ type: "HYDRATE", payload: JSON.parse(saved) });
+        items = JSON.parse(saved);
       } catch {
         // Corrupted data in localStorage — ignore and start fresh
+        items = [];
       }
     }
+    // Single dispatch — sets both items and isLoading:false in one state update
+    dispatch({ type: "HYDRATE", payload: items });
   }, []);
 
   const addItem = (item: CartItem) => dispatch({ type: "ADD_ITEM", payload: item });
@@ -117,7 +123,16 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   return (
     <CartContext.Provider
-      value={{ state, addItem, removeItem, updateQuantity, clearCart, totalItems, totalPrice }}
+      value={{
+        state,
+        addItem,
+        removeItem,
+        updateQuantity,
+        clearCart,
+        totalItems,
+        totalPrice,
+        isLoading: state.isLoading,
+      }}
     >
       {children}
     </CartContext.Provider>
