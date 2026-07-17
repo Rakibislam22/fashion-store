@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
@@ -14,16 +14,25 @@ const allProducts = productsData as Product[];
 export default function ProductDetailsPage() {
   const params = useParams();
   const router = useRouter();
-  const { addItem } = useCart();
+  const { state, addItem } = useCart();
 
   const product = allProducts.find((p) => p.id === Number(params.id));
 
   const [selectedSize, setSelectedSize] = useState(product?.sizes[0] ?? "");
-  const [selectedColor, setSelectedColor] = useState(
-    product?.colors[0] ?? ""
-  );
+  const [selectedColor, setSelectedColor] = useState(product?.colors[0] ?? "");
   const [quantity, setQuantity] = useState(1);
-  const [justAdded, setJustAdded] = useState(false);
+
+  // True whenever the CURRENT product + size + color combo already exists in the cart.
+  // Recalculates automatically if the user picks a different size/color, or the cart changes.
+  const isInCart = useMemo(() => {
+    if (!product) return false;
+    return state.items.some(
+      (item) =>
+        item.product.id === product.id &&
+        item.selectedSize === selectedSize &&
+        item.selectedColor === selectedColor
+    );
+  }, [state.items, product, selectedSize, selectedColor]);
 
   if (!product) {
     return (
@@ -31,14 +40,8 @@ export default function ProductDetailsPage() {
         <Navbar />
 
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center">
-          <h1 className="font-display text-3xl mb-6">
-            Product not found
-          </h1>
-
-          <button
-            onClick={() => router.push("/products")}
-            className="btn btn-primary rounded-3xl"
-          >
+          <h1 className="font-display text-3xl mb-6">Product not found</h1>
+          <button onClick={() => router.push("/products")} className="btn btn-primary rounded-3xl">
             Back to Shop
           </button>
         </section>
@@ -49,21 +52,12 @@ export default function ProductDetailsPage() {
   }
 
   const handleAddToCart = () => {
-    addItem({
-      product,
-      quantity,
-      selectedSize,
-      selectedColor,
-    });
-
-    setJustAdded(true);
-    setTimeout(() => setJustAdded(false), 1500);
+    addItem({ product, quantity, selectedSize, selectedColor });
   };
 
   return (
     <>
       <Navbar />
-
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
           {/* Product Image */}
@@ -73,13 +67,11 @@ export default function ProductDetailsPage() {
               alt={product.name}
               fill
               priority
+              sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover transition-transform duration-500 hover:scale-105"
             />
-
             {!product.inStock && (
-              <span className="badge badge-error absolute top-4 left-4">
-                Out of Stock
-              </span>
+              <span className="badge badge-error absolute top-4 left-4">Out of Stock</span>
             )}
           </div>
 
@@ -98,18 +90,13 @@ export default function ProductDetailsPage() {
               <span>{product.rating}</span>
             </div>
 
-            <p className="mt-6 text-3xl font-semibold text-primary">
-              ৳{product.price}
-            </p>
+            <p className="mt-6 text-3xl font-semibold text-primary">৳{product.price}</p>
 
-            <p className="mt-6 leading-7 text-base-content/70">
-              {product.description}
-            </p>
+            <p className="mt-6 leading-7 text-base-content/70">{product.description}</p>
 
             {/* Color */}
             <div className="mt-10">
               <h3 className="mb-3 font-medium">Color</h3>
-
               <div className="flex flex-wrap gap-3">
                 {product.colors.map((color) => (
                   <button
@@ -130,13 +117,12 @@ export default function ProductDetailsPage() {
             {/* Size */}
             <div className="mt-8">
               <h3 className="mb-3 font-medium">Size</h3>
-
               <div className="flex flex-wrap gap-3">
                 {product.sizes.map((size) => (
                   <button
                     key={size}
                     onClick={() => setSelectedSize(size)}
-                    className={`h-12 w-12  border transition-all duration-200 ${
+                    className={`h-12 w-12 border transition-all duration-200 ${
                       selectedSize === size
                         ? "border-primary bg-primary text-primary-content"
                         : "border-base-300 hover:border-primary"
@@ -152,18 +138,12 @@ export default function ProductDetailsPage() {
             <div className="mt-10 flex flex-col sm:flex-row gap-4">
               <div className="flex items-center overflow-hidden rounded-xl border border-base-300">
                 <button
-                  onClick={() =>
-                    setQuantity((q) => Math.max(1, q - 1))
-                  }
+                  onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                   className="h-12 w-12 transition-colors hover:bg-base-200"
                 >
                   −
                 </button>
-
-                <span className="flex h-12 w-12 items-center justify-center">
-                  {quantity}
-                </span>
-
+                <span className="flex h-12 w-12 items-center justify-center">{quantity}</span>
                 <button
                   onClick={() => setQuantity((q) => q + 1)}
                   className="h-12 w-12 transition-colors hover:bg-base-200"
@@ -174,20 +154,15 @@ export default function ProductDetailsPage() {
 
               <button
                 onClick={handleAddToCart}
-                disabled={!product.inStock}
-                className="btn btn-primary flex-1 rounded-3xl h-12 disabled:opacity-50"
+                disabled={!product.inStock || isInCart}
+                className={`btn btn-primary flex-1 rounded-3xl h-12 ${isInCart ? "bg-success text-success-content" : ""} ${!product.inStock ? "bg-error text-error-content" : ""} disabled:opacity-70 disabled:cursor-not-allowed transition-all duration-300 hover:scale-[1.02] hover:shadow-lg`}
               >
-                {!product.inStock
-                  ? "Out of Stock"
-                  : justAdded
-                  ? "Added ✓"
-                  : "Add to Cart"}
+                {!product.inStock ? "Out of Stock" : isInCart ? "Added ✓" : "Add to Cart"}
               </button>
             </div>
           </div>
         </div>
       </section>
-
       <Footer />
     </>
   );
