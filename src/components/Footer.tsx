@@ -56,7 +56,7 @@ export default function Footer() {
             <ul className="space-y-3 text-sm text-base-content/70">
               <li>
                 <Link
-                  href="/contact"
+                  href="#"
                   className="transition-colors hover:text-primary"
                 >
                   Contact Us
@@ -65,7 +65,7 @@ export default function Footer() {
 
               <li>
                 <Link
-                  href="/returns"
+                  href="#"
                   className="transition-colors hover:text-primary"
                 >
                   Returns

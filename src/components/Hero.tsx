@@ -26,7 +26,7 @@ export default function Hero() {
               Shop Now
             </Link>
 
-            <Link href="/collections" className="btn btn-outline rounded-full px-8">
+            <Link href="/products" className="btn btn-outline rounded-full px-8">
               Explore
             </Link>
           </div>
