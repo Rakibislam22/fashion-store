@@ -6,7 +6,7 @@ import { useTheme } from "@/context/ThemeContext";
 export default function ThemeToggle() {
     const { theme, toggleTheme, isLoading } = useTheme();
 
-    if (isLoading) return <div className="w-10 h-10" />; // reserve space, avoid layout shift
+    if (isLoading) return <div className="w-8 h-8" />; // reserve space, avoid layout shift
 
     return (
 
@@ -16,7 +16,7 @@ export default function ThemeToggle() {
 
             {/* sun icon */}
             <svg
-                className="swap-off h-8 w-8 fill-current"
+                className="swap-off h-7 w-7 fill-current"
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24">
                 <path
@@ -25,7 +25,7 @@ export default function ThemeToggle() {
 
             {/* moon icon */}
             <svg
-                className="swap-on h-8 w-8 fill-current"
+                className="swap-on h-7 w-7 fill-current"
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24">
                 <path
