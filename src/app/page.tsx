@@ -2,6 +2,8 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import FeatureStrip from "@/components/FeatureStrip";
 import FeaturedProducts from "@/components/FeaturedProducts";
+import Testimonials from "@/components/Testimonials";
+import Inspiration from "@/components/Inspiration";
 import Footer from "@/components/Footer";
 import productsData from "@/data/products.json";
 import type { Product } from "@/types/product";
@@ -15,7 +17,9 @@ export default function HomePage() {
       <Hero />
       <FeatureStrip />
       <FeaturedProducts products={products} />
-      <Footer /> 
+      <Testimonials />
+      <Inspiration />
+      <Footer />
     </div>
   );
 }
