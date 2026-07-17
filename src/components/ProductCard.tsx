@@ -10,7 +10,7 @@ export default function ProductCard({
 }) {
   return (
     <Link href={`/products/${product.id}`} className="group block h-full">
-      <article className="h-full overflow-hidden rounded-2xl border border-base-300 bg-base-100 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+      <article className="h-full overflow-hidden rounded-xl border border-base-300 bg-base-100 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
         <div className="relative aspect-[4/5] overflow-hidden bg-base-200">
           <Image
             src={product.image}
