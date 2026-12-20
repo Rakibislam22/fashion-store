@@ -87,7 +87,7 @@ export default function CartPage() {
               <p className="font-sans text-sm text-base-content/60 mb-6">
                 Looks like you haven&apos;t added anything yet.
               </p>
-              <Link href="/products" className="btn btn-primary rounded-3xl px-8">
+              <Link href="/products" className="btn btn-primary rounded-none px-8">
                 Continue Shopping
               </Link>
             </div>
