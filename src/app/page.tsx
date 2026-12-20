@@ -5,14 +5,15 @@ import FeaturedProducts from "@/components/FeaturedProducts";
 import Testimonials from "@/components/Testimonials";
 import Inspiration from "@/components/Inspiration";
 import Footer from "@/components/Footer";
-import productsData from "@/data/products.json";
-import type { Product } from "@/types/product";
+import { getProducts } from "@/lib/db-service";
 
-const products = productsData as Product[];
+export const dynamic = "force-dynamic";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const products = await getProducts();
+
   return (
-    <div className="bg-base-100" >
+    <div className="bg-base-100">
       <Navbar />
       <Hero />
       <FeatureStrip />
