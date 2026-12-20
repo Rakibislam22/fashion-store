@@ -2,6 +2,7 @@ import { FaTruckFast } from "react-icons/fa6";
 import { BiSupport } from "react-icons/bi";
 import { MdOutlineAssignmentReturn } from "react-icons/md";
 import { HiOutlineShieldCheck } from "react-icons/hi";
+import { StaggerContainer, StaggerItem } from "./MotionPrimitives";
 
 const features = [
   {
@@ -30,23 +31,23 @@ export default function FeatureStrip() {
   return (
     <section className="border-b border-base-300 bg-base-200/50">
       <div className="max-w-7xl mx-auto px-6 py-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {features.map(({ title, desc, icon: Icon }) => (
-            <div key={title} className="flex items-start gap-4">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center border border-base-300 bg-base-100 text-primary text-xl">
+            <StaggerItem key={title} className="group flex items-start gap-4 p-3 -m-3 transition-colors duration-300 hover:bg-base-100/70">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center border border-base-300 bg-base-100 text-primary text-xl transition-all duration-300 group-hover:bg-primary group-hover:text-primary-content group-hover:border-primary group-hover:scale-105">
                 <Icon />
               </div>
               <div>
-                <h3 className="font-display text-base font-semibold">
+                <h3 className="font-display text-base font-semibold transition-colors duration-300 group-hover:text-primary">
                   {title}
                 </h3>
                 <p className="mt-1 font-sans text-xs text-base-content/65 leading-relaxed">
                   {desc}
                 </p>
               </div>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   );

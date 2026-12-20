@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { FadeIn } from "./MotionPrimitives";
 
 // Editorial lookbook split section
 export default function Inspiration() {
@@ -8,7 +9,7 @@ export default function Inspiration() {
       <div className="max-w-7xl mx-auto px-6 py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-12 lg:gap-16">
           {/* Left: Editorial Content */}
-          <div className="space-y-5">
+          <FadeIn className="space-y-5">
             <p className="text-xs uppercase tracking-[0.2em] text-primary font-sans font-medium">
               Editorial Lookbook
             </p>
@@ -28,18 +29,18 @@ export default function Inspiration() {
                 Explore The Lookbook
               </Link>
             </div>
-          </div>
+          </FadeIn>
 
           {/* Right: Editorial Image */}
-          <div className="relative aspect-[4/3] md:aspect-[4/4] w-full overflow-hidden border border-base-300 bg-base-100">
+          <FadeIn delay={0.12} className="group relative aspect-[4/3] md:aspect-[4/4] w-full overflow-hidden border border-base-300 bg-base-100">
             <Image
               src="https://images.unsplash.com/photo-1586365775918-c11a2e5c036c?w=1000&q=80"
               alt="Seasonal Lookbook Styling"
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover"
+              className="object-cover transition-transform duration-700 group-hover:scale-105"
             />
-          </div>
+          </FadeIn>
         </div>
       </div>
     </section>

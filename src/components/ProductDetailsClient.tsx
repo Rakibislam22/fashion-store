@@ -4,9 +4,11 @@ import { useState, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useCart } from "@/context/CartContext";
+import { FadeIn } from "@/components/MotionPrimitives";
 import type { Product } from "@/types/product";
 
 export default function ProductDetailsClient({
@@ -82,7 +84,7 @@ export default function ProductDetailsClient({
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
           {/* Product Image */}
-          <div className="lg:col-span-6 relative aspect-[4/5] overflow-hidden border border-base-300 bg-base-200">
+          <FadeIn className="lg:col-span-6 relative aspect-[4/5] overflow-hidden border border-base-300 bg-base-200">
             <Image
               src={product.image}
               alt={product.name}
@@ -96,10 +98,10 @@ export default function ProductDetailsClient({
                 Out of Stock
               </span>
             )}
-          </div>
+          </FadeIn>
 
           {/* Product Information */}
-          <div className="lg:col-span-6 lg:sticky lg:top-24 h-fit">
+          <FadeIn delay={0.1} className="lg:col-span-6 lg:sticky lg:top-24 h-fit">
             <p className="text-xs uppercase tracking-[0.2em] text-primary font-sans font-medium">
               {product.category}
             </p>
@@ -188,7 +190,8 @@ export default function ProductDetailsClient({
                 </button>
               </div>
 
-              <button
+              <motion.button
+                whileTap={{ scale: 0.97 }}
                 onClick={handleAddToCart}
                 disabled={!product.inStock || isInCart}
                 className={`btn btn-primary flex-1 rounded-none h-12 font-sans ${
@@ -202,7 +205,7 @@ export default function ProductDetailsClient({
                   : isInCart
                   ? "Added to Cart ✓"
                   : "Add to Cart"}
-              </button>
+              </motion.button>
             </div>
 
             {/* Storefront Promises */}
@@ -211,7 +214,7 @@ export default function ProductDetailsClient({
               <div>✓ 7-day easy returns</div>
               <div>✓ Cash on delivery</div>
             </div>
-          </div>
+          </FadeIn>
         </div>
       </section>
       <Footer />

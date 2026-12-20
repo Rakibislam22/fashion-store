@@ -82,3 +82,7 @@
   --font-display: "Fraunces", serif;
   --font-sans: "Inter", sans-serif;
 }
+
+html {
+  scroll-behavior: auto;
+}

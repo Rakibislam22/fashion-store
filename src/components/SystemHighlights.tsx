@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FadeIn, StaggerContainer, StaggerItem } from "./MotionPrimitives";
 
 const WORKFLOW_STEPS = [
   {
@@ -46,7 +47,7 @@ export default function SystemHighlights() {
     <section className="bg-base-200/60 border-t border-base-300">
       <div className="max-w-7xl mx-auto px-6 py-20 space-y-16">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-base-300 pb-8">
+        <FadeIn className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-base-300 pb-8">
           <div className="max-w-2xl">
             <p className="text-xs uppercase tracking-[0.2em] text-primary font-sans font-medium mb-2">
               Inside The Platform
@@ -75,34 +76,36 @@ export default function SystemHighlights() {
               Open Dashboard
             </Link>
           </div>
-        </div>
+        </FadeIn>
 
         {/* 4-Step Shopping & Tracking Flow */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {WORKFLOW_STEPS.map((item) => (
-            <div
+            <StaggerItem
               key={item.step}
-              className="bg-base-100 border border-base-300 p-6 flex flex-col justify-between transition-colors hover:border-primary/60"
+              className="group bg-base-100 border border-base-300 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-primary/60 hover:shadow-lg"
             >
               <div>
-                <span className="font-display text-3xl text-primary/80">
+                <span className="font-display text-3xl text-primary/70 transition-colors duration-300 group-hover:text-primary">
                   {item.step}
                 </span>
-                <h3 className="font-display text-xl mt-4">{item.title}</h3>
+                <h3 className="font-display text-xl mt-4 transition-colors duration-300 group-hover:text-primary">
+                  {item.title}
+                </h3>
                 <p className="font-sans text-sm text-base-content/70 mt-2 leading-relaxed">
                   {item.desc}
                 </p>
               </div>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
 
         {/* 3 Platform Pillars */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {SYSTEM_PILLARS.map((pillar) => (
-            <div
+            <StaggerItem
               key={pillar.title}
-              className="border border-base-300 bg-base-100/70 p-6"
+              className="group border border-base-300 bg-base-100/70 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/60 hover:bg-base-100 hover:shadow-md"
             >
               <p className="font-sans text-[11px] uppercase tracking-[0.2em] text-primary font-medium">
                 {pillar.label}
@@ -111,9 +114,9 @@ export default function SystemHighlights() {
               <p className="font-sans text-xs sm:text-sm text-base-content/65 mt-2 leading-relaxed">
                 {pillar.desc}
               </p>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   );

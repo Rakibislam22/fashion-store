@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { FadeIn } from "./MotionPrimitives";
 
 export default function Hero() {
   return (
@@ -7,7 +8,7 @@ export default function Hero() {
       <div className="max-w-7xl mx-auto px-6 py-12 md:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-14">
           {/* Left Editorial Content */}
-          <div className="lg:col-span-6 space-y-6">
+          <FadeIn className="lg:col-span-6 space-y-6">
             <div className="inline-flex items-center gap-2 border border-base-300 bg-base-200/70 px-3.5 py-1.5 text-xs font-sans uppercase tracking-[0.2em] text-primary">
               <span className="h-1.5 w-1.5 rounded-full bg-primary" />
               New Season · 2026 Collection
@@ -66,18 +67,18 @@ export default function Hero() {
                 </p>
               </div>
             </div>
-          </div>
+          </FadeIn>
 
           {/* Right Framed Editorial Visual */}
-          <div className="lg:col-span-6 relative">
-            <div className="relative aspect-[4/5] max-h-[620px] w-full overflow-hidden border border-base-300 bg-base-200">
+          <FadeIn delay={0.12} className="lg:col-span-6 relative">
+            <div className="group relative aspect-[4/5] max-h-[620px] w-full overflow-hidden border border-base-300 bg-base-200">
               <Image
                 src="https://images.unsplash.com/photo-1520975954732-35dd22299614?w=1600&q=80"
                 alt="Fashion Store Editorial Look"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
+                className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
             </div>
@@ -91,7 +92,7 @@ export default function Hero() {
                 Timeless tailoring &amp; seasonal essentials
               </p>
             </div>
-          </div>
+          </FadeIn>
         </div>
       </div>
     </section>

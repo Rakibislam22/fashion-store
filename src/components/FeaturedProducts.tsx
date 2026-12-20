@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ProductCard from "./ProductCard";
 import type { Product } from "@/types/product";
+import { FadeIn, StaggerContainer, StaggerItem } from "./MotionPrimitives";
 
 // Displays the first 8 featured products with editorial header
 export default function FeaturedProducts({
@@ -14,7 +15,7 @@ export default function FeaturedProducts({
     <section className="bg-base-100">
       <div className="max-w-7xl mx-auto px-6 py-20">
         {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 border-b border-base-300 pb-6">
+        <FadeIn className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 border-b border-base-300 pb-6">
           <div>
             <p className="text-xs uppercase tracking-[0.2em] text-primary font-sans font-medium mb-2">
               Curated Selection
@@ -29,14 +30,16 @@ export default function FeaturedProducts({
           >
             View All Products →
           </Link>
-        </div>
+        </FadeIn>
 
         {/* Product Grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
+        <StaggerContainer className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
           {featured.map((product) => (
-            <ProductCard key={product.id} product={product} />
+            <StaggerItem key={product.id}>
+              <ProductCard product={product} />
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   );

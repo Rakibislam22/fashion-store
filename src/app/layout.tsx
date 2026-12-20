@@ -3,6 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 import { ThemeProvider } from "@/context/ThemeContext";
+import { MotionProvider } from "@/components/MotionPrimitives";
+import SmoothScrollEnhancements from "@/components/SmoothScrollEnhancements";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -41,7 +43,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
         <ThemeProvider>
-          <CartProvider>{children}</CartProvider>
+          <MotionProvider>
+            <SmoothScrollEnhancements />
+            <CartProvider>{children}</CartProvider>
+          </MotionProvider>
         </ThemeProvider>
       </body>
     </html>

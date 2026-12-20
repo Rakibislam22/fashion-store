@@ -1,4 +1,5 @@
 import { FaStar } from "react-icons/fa";
+import { FadeIn, StaggerContainer, StaggerItem } from "./MotionPrimitives";
 
 const testimonials = [
   {
@@ -32,7 +33,7 @@ export default function Testimonials() {
     <section className="bg-base-100">
       <div className="max-w-7xl mx-auto px-6 py-20">
         {/* Section Header */}
-        <div className="max-w-2xl mx-auto text-center mb-12">
+        <FadeIn className="max-w-2xl mx-auto text-center mb-12">
           <p className="text-xs uppercase tracking-[0.2em] text-primary font-sans font-medium mb-2">
             Community Voices
           </p>
@@ -42,14 +43,14 @@ export default function Testimonials() {
           <p className="mt-3 font-sans text-sm text-base-content/60">
             Real stories from our valued community across Bangladesh.
           </p>
-        </div>
+        </FadeIn>
 
         {/* Testimonials Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {testimonials.map((testimonial) => (
-            <div
+            <StaggerItem
               key={testimonial.id}
-              className="bg-base-200/70 border border-base-300 p-8 flex flex-col transition-all duration-300 hover:border-primary/50"
+              className="group bg-base-200/70 border border-base-300 p-8 flex flex-col transition-all duration-300 hover:-translate-y-1 hover:border-primary/60 hover:shadow-lg"
             >
               {/* Star Rating */}
               <div className="flex gap-1 text-primary mb-4">
@@ -84,9 +85,9 @@ export default function Testimonials() {
                   Verified
                 </span>
               </div>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   );

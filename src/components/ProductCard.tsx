@@ -1,12 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/types/product";
+import { HoverLift } from "./MotionPrimitives";
 
 // Reusable editorial product card for featured and catalog sections
 export default function ProductCard({ product }: { product: Product }) {
   return (
     <Link href={`/products/${product.id}`} className="group block h-full">
-      <article className="h-full flex flex-col overflow-hidden border border-base-300 bg-base-100 transition-all duration-300 hover:border-primary/60 hover:shadow-lg">
+      <HoverLift className="h-full">
+        <article className="h-full flex flex-col overflow-hidden border border-base-300 bg-base-100 transition-colors duration-300 hover:border-primary/60 hover:shadow-lg">
         <div className="relative aspect-[4/5] overflow-hidden bg-base-200">
           <Image
             src={product.image}
@@ -22,10 +24,16 @@ export default function ProductCard({ product }: { product: Product }) {
                 Out of Stock
               </span>
             ) : (
-              <span className="bg-base-100/90 backdrop-blur-sm border border-base-300 px-2 py-0.5 text-[10px] uppercase tracking-wider font-sans text-base-content">
+              <span className="bg-base-100/90 backdrop-blur-sm border border-base-300 px-2 py-0.5 text-[10px] uppercase tracking-wider font-sans text-base-content transition-colors duration-300 group-hover:border-primary/50">
                 {product.category}
               </span>
             )}
+          </div>
+
+          <div className="absolute inset-x-3 bottom-3 translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+            <span className="block w-full bg-base-100/95 backdrop-blur-sm border border-base-300 py-2 text-center font-sans text-[11px] uppercase tracking-[0.18em] text-base-content">
+              Quick View →
+            </span>
           </div>
         </div>
 
@@ -48,12 +56,16 @@ export default function ProductCard({ product }: { product: Product }) {
             <p className="font-sans text-base sm:text-lg font-semibold text-primary">
               ৳{product.price.toLocaleString()}
             </p>
-            <span className="font-sans text-xs uppercase tracking-wider text-base-content/60 group-hover:text-primary transition-colors">
-              View →
+            <span className="inline-flex items-center gap-1 font-sans text-xs uppercase tracking-wider text-base-content/60 group-hover:text-primary transition-colors">
+              View
+              <span className="transition-transform duration-300 group-hover:translate-x-1">
+                →
+              </span>
             </span>
           </div>
         </div>
-      </article>
+        </article>
+      </HoverLift>
     </Link>
   );
 }
