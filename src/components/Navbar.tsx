@@ -3,8 +3,10 @@
 import { useCart } from "@/context/CartContext";
 import Link from "next/link";
 import ThemeToggle from "./ThemeToggle";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
+import { useSession, signOut } from "@/lib/auth-client";
+import { isAdmin, normalizeRole } from "@/lib/roles";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -16,7 +18,20 @@ const NAV_LINKS = [
 export default function Navbar() {
   const { totalItems } = useCart();
   const pathname = usePathname();
+  const router = useRouter();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { data: session, isPending } = useSession();
+
+  const handleSignOut = async () => {
+    await signOut();
+    setIsMobileMenuOpen(false);
+    router.push("/");
+    router.refresh();
+  };
+
+  const links = session
+    ? [...NAV_LINKS, { href: "/dashboard", label: "Dashboard" }]
+    : NAV_LINKS;
 
   return (
     <header className="sticky top-0 z-50 bg-base-100 border-b border-base-300">
@@ -54,16 +69,20 @@ export default function Navbar() {
 
         {/* Nav links — underline shown on the active route (desktop only) */}
         <nav className="hidden md:flex items-center gap-8 font-sans text-sm">
-          {NAV_LINKS.map((link) => {
-            const isActive = pathname === link.href;
+          {links.map((link) => {
+            const isActive =
+              link.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(link.href);
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`font-semibold relative pb-1 transition-colors hover:text-primary ${isActive
+                className={`font-semibold relative pb-1 transition-colors hover:text-primary ${
+                  isActive
                     ? "text-primary"
                     : "text-base-content font-medium"
-                  }`}
+                }`}
               >
                 {link.label}
                 {isActive && (
@@ -74,8 +93,8 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Icon group — theme toggle + cart */}
-        <div className="flex items-center gap-3">
+        {/* Icon group — theme toggle + cart + auth */}
+        <div className="flex items-center gap-2 sm:gap-3">
           <ThemeToggle />
 
           <Link
@@ -104,43 +123,130 @@ export default function Navbar() {
               </span>
             </div>
           </Link>
+
+          {isPending ? (
+            <div className="w-20 h-8 bg-base-200 animate-pulse rounded-none hidden sm:block" />
+          ) : session ? (
+            <div className="dropdown dropdown-end">
+              <div
+                tabIndex={0}
+                role="button"
+                className="btn btn-ghost btn-sm gap-2 font-sans rounded-none border border-base-300"
+              >
+                <span className="w-6 h-6 rounded-full bg-primary text-primary-content flex items-center justify-center text-xs font-semibold">
+                  {session.user.name?.charAt(0).toUpperCase() || "U"}
+                </span>
+                <span className="hidden sm:inline max-w-[100px] truncate">
+                  {session.user.name}
+                </span>
+              </div>
+              <ul
+                tabIndex={0}
+                className="dropdown-content menu bg-base-100 border border-base-300 z-50 w-52 p-2 shadow-md mt-2 font-sans text-sm"
+              >
+                <li className="menu-title text-xs text-base-content/60 px-3 py-1 flex flex-row items-center justify-between gap-2">
+                  <span className="truncate">{session.user.email}</span>
+                  <span className="badge badge-xs badge-outline capitalize">
+                    {normalizeRole((session.user as { role?: string | null }).role)}
+                  </span>
+                </li>
+                <li>
+                  <Link href="/dashboard">Dashboard</Link>
+                </li>
+                <li>
+                  <Link href="/dashboard/orders">
+                    {isAdmin((session.user as { role?: string | null }).role)
+                      ? "All Orders"
+                      : "My Orders"}
+                  </Link>
+                </li>
+                {isAdmin((session.user as { role?: string | null }).role) && (
+                  <>
+                    <li>
+                      <Link href="/dashboard/products">Manage Products</Link>
+                    </li>
+                    <li>
+                      <Link href="/dashboard/users">Manage Users</Link>
+                    </li>
+                  </>
+                )}
+                <li>
+                  <Link href="/dashboard/profile">Profile Settings</Link>
+                </li>
+                <li className="border-t border-base-300 mt-1 pt-1">
+                  <button onClick={handleSignOut} className="text-error">
+                    Sign Out
+                  </button>
+                </li>
+              </ul>
+            </div>
+          ) : (
+            <Link
+              href="/login"
+              className="btn btn-primary btn-sm rounded-none font-sans"
+            >
+              Sign In
+            </Link>
+          )}
         </div>
       </div>
 
       {/* Overlay */}
       <div
         onClick={() => setIsMobileMenuOpen(false)}
-        className={`fixed inset-0 z-40 bg-black/20 transition-opacity duration-300 md:hidden ${isMobileMenuOpen
+        className={`fixed inset-0 z-40 bg-black/20 transition-opacity duration-300 md:hidden ${
+          isMobileMenuOpen
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none"
-          }`}
+        }`}
       />
 
       {/* Mobile Menu */}
       <nav
-        className={`absolute left-0 right-0 top-full z-50 overflow-hidden border-t border-base-300 bg-base-100 transition-all duration-300 ease-in-out md:hidden ${isMobileMenuOpen
-            ? "max-h-64 opacity-100"
+        className={`absolute left-0 right-0 top-full z-50 overflow-hidden border-t border-base-300 bg-base-100 transition-all duration-300 ease-in-out md:hidden ${
+          isMobileMenuOpen
+            ? "max-h-80 opacity-100"
             : "max-h-0 opacity-0"
-          }`}
+        }`}
       >
         <div className="px-6 py-4 flex flex-col gap-4 font-sans text-sm">
-          {NAV_LINKS.map((link) => {
-            const isActive = pathname === link.href;
+          {links.map((link) => {
+            const isActive =
+              link.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(link.href);
 
             return (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className={`transition-colors ${isActive
+                className={`transition-colors ${
+                  isActive
                     ? "text-primary font-medium"
                     : "text-base-content"
-                  }`}
+                }`}
               >
                 {link.label}
               </Link>
             );
           })}
+          {session ? (
+            <button
+              onClick={handleSignOut}
+              className="text-left text-error font-medium pt-2 border-t border-base-300"
+            >
+              Sign Out
+            </button>
+          ) : (
+            <Link
+              href="/login"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="text-primary font-medium pt-2 border-t border-base-300"
+            >
+              Sign In / Register
+            </Link>
+          )}
         </div>
       </nav>
     </header>
