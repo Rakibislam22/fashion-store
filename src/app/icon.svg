@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" fill="#1A1A1A" />
+  <rect x="4" y="4" width="56" height="56" fill="none" stroke="#B5654A" stroke-width="2" />
+  <text
+    x="50%"
+    y="53%"
+    dominant-baseline="middle"
+    text-anchor="middle"
+    font-family="Georgia, serif"
+    font-size="30"
+    font-weight="600"
+    letter-spacing="1"
+    fill="#FAF9F6"
+  >
+    FS
+  </text>
+</svg>
