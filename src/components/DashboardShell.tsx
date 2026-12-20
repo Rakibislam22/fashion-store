@@ -47,8 +47,8 @@ export default function DashboardShell({
   return (
     <div className="min-h-screen bg-base-100 flex flex-col md:flex-row">
       {/* Desktop Sidebar */}
-      <aside className="hidden md:flex md:w-64 md:flex-col bg-base-200 border-r border-base-300 justify-between">
-        <div>
+      <aside className="hidden md:flex md:w-64 md:flex-col md:sticky md:top-0 md:h-screen md:shrink-0 bg-base-200 border-r border-base-300 justify-between">
+        <div className="overflow-y-auto">
           <div className="px-6 py-5 border-b border-base-300">
             <Link href="/" className="font-display text-2xl font-semibold tracking-tight">
               Fashion <span className="text-primary">Store</span>
@@ -112,8 +112,9 @@ export default function DashboardShell({
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Topbar */}
-        <header className="bg-base-100 border-b border-base-300 px-6 py-4 flex items-center justify-between">
+        {/* Sticky Topbar + Mobile Drawer */}
+        <div className="sticky top-0 z-30">
+          <header className="bg-base-100 border-b border-base-300 px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMobileOpen((prev) => !prev)}
@@ -189,6 +190,7 @@ export default function DashboardShell({
             </div>
           </nav>
         )}
+        </div>
 
         <main className="flex-1 p-6 md:p-10 max-w-6xl w-full mx-auto">
           {children}

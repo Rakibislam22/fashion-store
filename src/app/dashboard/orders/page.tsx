@@ -4,6 +4,7 @@ import { getServerSession } from "@/lib/auth";
 import { isAdmin } from "@/lib/roles";
 import { getAllOrders, getUserOrders } from "@/lib/db-service";
 import OrderActionsClient from "@/components/OrderActionsClient";
+import OrderStatusTracker from "@/components/OrderStatusTracker";
 
 export const dynamic = "force-dynamic";
 
@@ -102,6 +103,12 @@ export default async function DashboardOrdersPage({
                   />
                 </div>
               </div>
+
+              {/* Step-by-step Order Tracking */}
+              <OrderStatusTracker
+                status={order.status}
+                updatedAt={order.updatedAt}
+              />
 
               <div className="space-y-3">
                 {order.items.map((item, idx) => (
