@@ -35,6 +35,9 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 bg-base-100 border-b border-base-300">
+      <div className="bg-neutral text-neutral-content text-[11px] font-sans tracking-wider uppercase text-center py-1.5 px-4">
+        Complimentary shipping on orders over ৳2,000 · New 2026 Collection Live
+      </div>
       <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
         {/* Left - Hamburger (mobile only) */}
         <button
